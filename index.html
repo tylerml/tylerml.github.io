@@ -20,16 +20,16 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
     
-    <meta property="og:title" content="TattLock - Ghostbusters (Live)" />
-    <meta property="og:description" content="Ghostbusters — TattLock live cover of Ray Parker Jr." />
-    <meta property="og:image" content="https://i.ytimg.com/vi/yk0hgkXgebU/hqdefault.jpg" />
+    <meta property="og:title" content="TattLock - Improvmas: Christmastime" />
+    <meta property="og:description" content="Improvmas: Christmastime — TattLock" />
+    <meta property="og:image" content="https://i.ytimg.com/vi/apotM_Xvcoo/hqdefault.jpg" />
     <meta property="og:url" content="https://tattlock.com/" />
     <meta property="og:type" content="website" />
   
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TattLock - Ghostbusters (Live)">
-    <meta name="twitter:description" content="Ghostbusters — TattLock live cover of Ray Parker Jr.">
-    <meta name="twitter:image" content="https://i.ytimg.com/vi/yk0hgkXgebU/hqdefault.jpg">
+    <meta name="twitter:title" content="TattLock - Improvmas: Christmastime">
+    <meta name="twitter:description" content="Improvmas: Christmastime — TattLock">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/apotM_Xvcoo/hqdefault.jpg">
 </head>
 <body>
     <header>
@@ -38,11 +38,10 @@
     
         <main>
             <section id="featured-video">
-                <h2>Ghostbusters (Live)</h2>
                 <div class="video-wrapper">
                     <iframe
-                        src="https://www.youtube.com/embed/yk0hgkXgebU"
-                        title="Ghostbusters - TattLock (LIVE) | Ray Parker Jr. Cover"
+                        src="https://www.youtube.com/embed/apotM_Xvcoo"
+                        title="Improvmas: Christmastime"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin"
@@ -50,6 +49,15 @@
                     </iframe>
                 </div>
             </section>
+        <div class="release-cover">
+            <a href="https://www.youtube.com/watch?v=yk0hgkXgebU">
+                <img src="images/ghostbusters.jpg" alt="Ghostbusters">
+                <div class="info">
+                    <h2>Ghostbusters (Live)</h2>
+                    <p>Released: October 31st, 2026</p>
+                </div>
+            </a>
+        </div>
         <div class="release">
             <a href="/song/pillypopper">
                 <img src="images/pillypopper.jpg" alt="Pilly Popper">
@@ -201,12 +209,8 @@
     <!-- Snow Animation -->
     <div id="snow-container"></div>
 
-    <!-- Pumpkin and ghost animation -->
+    <!-- Snowflake and present animation -->
     <div id="pill-container"></div>
-
-    <!-- Rain and a rare soft flash -->
-    <div id="rain-container"></div>
-    <div id="lightning"></div>
     
     <script>
         // Create falling snow effect
@@ -235,11 +239,11 @@
             }
         }
 
-        // Create falling pumpkins and ghosts (independent of snow)
+        // Create falling snowflakes and presents (independent of snow)
         function createPills() {
             const pillContainer = document.getElementById('pill-container');
             const numberOfPills = 18;
-            const icons = ['🎃', '👻'];
+            const icons = ['❄️', '🎁'];
 
             for (let i = 0; i < numberOfPills; i++) {
                 const pill = document.createElement('div');
@@ -261,39 +265,6 @@
                 pillContainer.appendChild(pill);
             }
         }
-        
-        // Light rain over the page
-        function createRain() {
-            const rainContainer = document.getElementById('rain-container');
-            const numberOfDrops = 55;
-
-            for (let i = 0; i < numberOfDrops; i++) {
-                const drop = document.createElement('div');
-                drop.className = 'raindrop';
-                drop.style.left = Math.random() * 100 + '%';
-                drop.style.opacity = 0.2 + Math.random() * 0.45;
-                drop.style.height = (10 + Math.random() * 18) + 'px';
-                drop.style.animationDuration = (0.7 + Math.random() * 0.8) + 's';
-                drop.style.animationDelay = Math.random() * -2 + 's';
-                rainContainer.appendChild(drop);
-            }
-        }
-
-        // One soft double-glow, then a long quiet gap. Never a strobe.
-        function startLightning() {
-            const lightning = document.getElementById('lightning');
-
-            function flash() {
-                lightning.classList.remove('flash');
-                void lightning.offsetWidth;
-                lightning.classList.add('flash');
-
-                const wait = 14000 + Math.random() * 14000;
-                setTimeout(flash, wait);
-            }
-
-            setTimeout(flash, 6000 + Math.random() * 5000);
-        }
 
         // Initialize animations when page loads
         // Snow is still disabled by default:
@@ -303,8 +274,6 @@
 
         if (!reduceMotion) {
             createPills();
-            createRain();
-            startLightning();
         }
     </script>
 </body>
